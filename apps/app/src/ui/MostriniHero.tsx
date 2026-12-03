@@ -1,17 +1,18 @@
 import { Image } from 'react-native';
+import { PIXEL } from './GameArt';
 
 /**
- * L'illustrazione della copertina (22/11/2026, scelta da Luca): i mostrini che giocano a poker sotto la lampada, come nel
- * quadro dei cani, con Dado sotto il tavolo che passa un asso a Zap. Immagine 3:2 col fondo uguale a quello della copertina.
+ * L'illustrazione della copertina (3/12/2026, disegnata da Luca in pixel art): i mostrini che giocano a carte sotto la
+ * lampada, con Dado sotto il tavolo che passa un asso. Immagine 3:2, il fondo è portato al colore esatto della copertina.
  */
 export const HERO_RATIO = 1536 / 1024;
 
 export function MostriniHero({ width, height }: { width: number; height: number }) {
   return (
     <Image
-      source={require('../../assets/copertina.jpg')}
+      source={require('../../assets/copertina.png')}
       accessibilityLabel="I mostrini giocano a poker attorno al tavolo verde"
-      style={{ width, height }}
+      style={[{ width, height }, PIXEL]}
       resizeMode="contain"
     />
   );

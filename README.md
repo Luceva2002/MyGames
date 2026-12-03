@@ -47,10 +47,10 @@ in Space Grotesk, carte in Fredoka. Colori e caratteri in `apps/app/src/ui/theme
 in `kit.tsx`, impostazioni di accessibilità in `settings.ts` (testo in 3 misure, movimento ridotto,
 contrasto alto, vibrazione).
 
-- Icone dei giochi in stile Inchiostro (contorno nero, colori veri, fondi pieni): `apps/app/assets/games`.
+- Icone dei giochi in pixel art, ritagliate dal foglio di Luca (`IconeApp.png`): `apps/app/assets/games`.
 - Dieci mostrini, uno per elemento, che fanno da avatar e da computer: `apps/app/assets/mostrini`,
   usati in `ui/morbido/shapes.ts` anche nelle figure delle carte.
-- Copertina di PC e TV coi mostrini che giocano a poker: `apps/app/assets/copertina.jpg`.
+- Copertina di PC e TV coi mostrini che giocano a poker: `apps/app/assets/copertina.png`.
 - Carte, semi e tavoli disegnati in codice (`ui/suits.tsx`, `ui/cards.tsx`, `ui/tables.tsx`).
 
 ## Come è fatto
