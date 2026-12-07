@@ -1,9 +1,8 @@
 import { Image, Platform, View, type ImageSourcePropType, type ImageStyle } from 'react-native';
 
 /**
- * Le icone dei giochi in pixel art (3/12/2026, disegnate da Luca): ritagliate dal suo foglio 7×4 senza il nome, angoli
- * riempiti col colore del fondo e ingrandite a 576×576 senza sfumare, così i pixel restano netti. Il solitario non è nel
- * foglio e tiene la vecchia icona in stile Inchiostro.
+ * Le icone dei giochi in pixel art (7/12/2026, nuovo foglio di Luca con tutti i 29 giochi): ogni disegno è scontornato
+ * dal fondo nero del foglio e messo al centro dello sfondo colorato che il gioco aveva già, a 576×576.
  */
 const ART: Record<string, ImageSourcePropType> = {
   scopa: require('../../assets/games/scopa.png'),
@@ -34,7 +33,7 @@ const ART: Record<string, ImageSourcePropType> = {
   tris: require('../../assets/games/tris.png'),
   tresette: require('../../assets/games/tresette.png'),
   machiavelli: require('../../assets/games/machiavelli.png'),
-  solitario: require('../../assets/games/solitario.jpg'),
+  solitario: require('../../assets/games/solitario.png'),
 };
 
 /** Sul web il browser sfuma le immagini ridimensionate: qui i pixel restano quadrati. */
@@ -46,7 +45,7 @@ export function GameArt({ id, size }: { id: string; size: number }) {
   const r = Math.round(size * 0.24);
   return (
     <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: size, height: size, borderRadius: r, overflow: 'hidden', backgroundColor: '#2B2E36' }}>
-      {src ? <Image source={src} style={[{ width: size, height: size }, id === 'solitario' ? null : PIXEL]} resizeMode="cover" /> : null}
+      {src ? <Image source={src} style={{ width: size, height: size }} resizeMode="cover" /> : null}
     </View>
   );
 }

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
+import { ActivityIndicator, Image, Pressable, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { assignAvatars, CODE_LENGTH, normalizeCode } from '@giochi/engine';
 import { createRoom, joinUrl, quickJoin, quickRoom, useOnline } from '../session/online';
-import { CharacterAvatar } from '../ui/avatars';
 import { Copertina } from '../ui/Copertina';
+import { PIXEL } from '../ui/GameArt';
 import { useIsTable } from '../ui/device';
 import { focusRing, onColor, RoundButton, Screen, T, tap } from '../ui/kit';
 import { getSettings } from '../ui/settings';
@@ -40,16 +40,11 @@ function BigChoice({ title, text, color, wide, onPress, children }: { title: str
   );
 }
 
-function Masks({ ids, size }: { ids: string[]; size: number }) {
-  return (
-    <>
-      {ids.map((id, i) => (
-        <View key={id} style={{ marginLeft: i ? -Math.round(size / 4) : 0 }}>
-          <CharacterAvatar id={id} size={size} />
-        </View>
-      ))}
-    </>
-  );
+/** Le due icone in pixel art delle grandi scelte (7/12/2026, dal disegno di Luca): il joystick e le spade incrociate. */
+const CHOICE_ART = { offline: require('../../assets/offline.png'), multiplayer: require('../../assets/multiplayer.png') };
+
+function ChoiceArt({ kind, size }: { kind: keyof typeof CHOICE_ART; size: number }) {
+  return <Image source={CHOICE_ART[kind]} accessibilityElementsHidden importantForAccessibility="no" style={[{ width: size, height: size }, PIXEL]} resizeMode="contain" />;
 }
 
 function AllGames() {
@@ -145,10 +140,10 @@ export default function Home() {
         <HomeCover width={contentWidth} height={Math.max(340, Math.min(430, Math.round(height * 0.56)))} settings={settings} skipRoom={linkCode.length === CODE_LENGTH} />
         <View style={{ flexDirection: 'row', gap: 16 }}>
           <BigChoice wide title="Offline" text="Contro i bot, qui su questo schermo." color={colors.accent} onPress={() => router.push({ pathname: '/giochi', params: { mode: 'bots' } })}>
-            <Masks ids={['bobo']} size={84} />
+            <ChoiceArt kind="offline" size={96} />
           </BigChoice>
           <BigChoice wide title="Multiplayer" text={roomBusy ?? 'Questo schermo è il tavolo.'} color={colors.accent2} onPress={multiplayer}>
-            <Masks ids={['gnaf', 'fio']} size={84} />
+            <ChoiceArt kind="multiplayer" size={96} />
           </BigChoice>
         </View>
         <View style={{ flexDirection: 'row', gap: 16, alignItems: 'stretch' }}>
@@ -175,10 +170,10 @@ export default function Home() {
         Come <T size={30} weight="900" color={FIRE.sky}>giochiamo?</T>
       </T>
       <BigChoice title="Offline" text="Contro i bot o con gli amici, su un telefono." color={colors.accent} onPress={() => router.push('/offline')}>
-        <Masks ids={['bobo']} size={76} />
+        <ChoiceArt kind="offline" size={80} />
       </BigChoice>
       <BigChoice title="Multiplayer" text={roomBusy ?? 'Una stanza: ognuno entra dal suo telefono.'} color={colors.accent2} onPress={multiplayer}>
-        <Masks ids={['gnaf', 'fio']} size={76} />
+        <ChoiceArt kind="multiplayer" size={80} />
       </BigChoice>
       <AllGames />
       <CodeRow code={code} setCode={setCode} go={go} />
@@ -228,8 +223,10 @@ const styles = StyleSheet.create({
   wordmark: {},
   choice: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', gap: 10, minHeight: 170, padding: 14, borderRadius: 24, marginBottom: 7, marginRight: 6 },
   choiceWide: { flex: 1, flexDirection: 'row', gap: 20, minHeight: 130 },
-  allGames: { minHeight: 60, alignItems: 'center', justifyContent: 'center', borderRadius: 999, borderWidth: 2, borderColor: colors.accent, marginBottom: 5 },
-  codeRow: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 16, paddingRight: 8, borderRadius: 22, backgroundColor: colors.surface, marginBottom: 5 },
+    // «Tutti i giochi» e il campo del codice hanno la stessa altezza e gli stessi angoli, e finiscono a filo dei
+  // bottoni grandi sopra (che lasciano 6 punti a destra per l'ombra).
+  allGames: { flexGrow: 1, minHeight: 68, alignItems: 'center', justifyContent: 'center', borderRadius: 22, borderWidth: 2, borderColor: colors.accent, marginBottom: 5, marginRight: 6 },
+  codeRow: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 16, paddingRight: 8, borderRadius: 22, backgroundColor: colors.surface, marginBottom: 5, marginRight: 6 },
   // Il codice della stanza è sempre in Silkscreen.
   codeInput: { width: 104, height: MIN_TOUCH, minWidth: 0, borderRadius: 14, borderWidth: 0, backgroundColor: colors.surface2, color: colors.text, fontFamily: font.display, fontSize: 17, letterSpacing: 2, textAlign: 'center' },
   enter: { width: 72, height: MIN_TOUCH, alignItems: 'center', justifyContent: 'center', borderRadius: 14, backgroundColor: colors.accent },
