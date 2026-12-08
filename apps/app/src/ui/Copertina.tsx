@@ -24,22 +24,20 @@ export function Copertina({ width, height, top, action, code, url, count, avatar
   /** Al posto del QR quando la stanza non è ancora pronta. */
   notice?: string;
 }) {
-  // La scena del poker è intera (mai ritagliata) e occupa tutta l'altezza del riquadro: la lampada pende dal bordo in
-  // alto e le sedie finiscono sul bordo in basso, come nel disegno di Luca. Prende fino al 60% della larghezza; se lo
-  // schermo è più stretto, è il riquadro ad abbassarsi per seguirla, così non resta mai sospesa a metà.
-  const masksWidth = Math.round(Math.min(width * 0.6, (height - 2) * HERO_RATIO));
-  const coverHeight = Math.min(height, Math.round(masksWidth / HERO_RATIO) + 2);
-  const inside = coverHeight - 2;
   // Il QR lascia posto a quello che sta sopra e ai margini del riquadro.
-  const qr = Math.round(Math.min(coverHeight * 0.5, coverHeight - 170));
+  const qr = Math.round(Math.min(height * 0.56, height - 170));
   // Silkscreen è largo: il codice resta più piccolo, così le quattro lettere entrano sempre intere.
-  const codeSize = Math.round(Math.max(30, Math.min(coverHeight * 0.11, 56)));
+  const codeSize = Math.round(Math.max(34, Math.min(height * 0.12, 60)));
+  const inside = height - 2;
+  // La scena del poker ha una colonna tutta sua a destra, così il riquadro del QR non la copre mai.
+  const masksWidth = Math.round(Math.min(width * 0.47, (inside - 8) * HERO_RATIO));
+  const artHeight = Math.round(Math.min(inside - 8, masksWidth / HERO_RATIO));
   return (
-    <View style={[styles.cover, { height: coverHeight }]}>
-      <View style={{ position: 'absolute', right: 0, top: 0, width: masksWidth, height: inside, overflow: 'hidden' }}>
-        <MostriniHero width={masksWidth} height={inside} />
+    <View style={[styles.cover, { height }]}>
+      <View style={{ position: 'absolute', right: 14, top: 0, bottom: 0, width: masksWidth, overflow: 'hidden', justifyContent: 'center' }}>
+        <MostriniHero width={masksWidth} height={artHeight} />
       </View>
-      <View style={{ flex: 1, padding: 16, marginRight: masksWidth, justifyContent: 'space-between', gap: 8 }}>
+      <View style={{ flex: 1, padding: 16, marginRight: masksWidth + 14, justifyContent: 'space-between', gap: 8 }}>
         {top}
         {code ? (
           <View style={styles.pill}>
@@ -51,7 +49,7 @@ export function Copertina({ width, height, top, action, code, url, count, avatar
               <Text accessibilityLabel={`Codice stanza ${code.split('').join(' ')}`} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5} style={[styles.code, { fontSize: codeSize, lineHeight: Math.round(codeSize * 1.1) }]}>
                 {code}
               </Text>
-              <T size={20} weight="900" color="#FFFFFF" lines={1}>
+              <T size={26} weight="900" color="#FFFFFF">
                 {count ?? 0} al tavolo
               </T>
               <View style={{ flexDirection: 'row' }}>
